@@ -1,92 +1,66 @@
 # Multilevel Inheritance Example in Python
 
+This Python project demonstrates the concept of **Multilevel Inheritance** to collect and display the **name**, **age**, and **location** of a person.
+
 ## 🎯 Aim
 
-To write a Python program that demonstrates **Multilevel Inheritance** by collecting and displaying a person's name, age, and location using three levels of inheritance.
-
-## 📘 Description
-
-- **Parent Class: `Parent`**
-  - Initializes the `name` attribute using the constructor `__init__()`.
-  - Provides the `getName()` method to return the name.
-
-- **Child Class: `Child`**
-  - Inherits from `Parent`.
-  - Initializes the `age` attribute using `super()`.
-  - Provides the `getAge()` method to return the age.
-
-- **Grandchild Class: `Grandchild`**
-  - Inherits from `Child`.
-  - Initializes the `location` attribute using `super()`.
-  - Provides the `getLocation()` method to return the location.
+To write a Python program that uses multilevel inheritance to get and display a person’s name, age, and location.
 
 ## 🧠 Algorithm
 
-1. Start the program.
-2. Create a parent class named `Parent` with a constructor to initialize `name`.
-3. Define the `getName()` method to return the name.
-4. Create a child class named `Child` that inherits from `Parent`.
-5. Use `super()` to initialize the name and add the `age` attribute.
-6. Define the `getAge()` method to return the age.
-7. Create a grandchild class named `Grandchild` that inherits from `Child`.
-8. Use `super()` to initialize the name and age, and add the `location` attribute.
-9. Define the `getLocation()` method to return the location.
-10. Get input for name, age, and location.
-11. Create an object of the `Grandchild` class.
-12. Display all details using the class methods.
-13. Stop the program.
+1. **Parent Class**  
+   - `__init__(name)` initializes the `name` attribute.  
+   - `getName()` returns the `name`.
 
-## 💻 Program
+2. **Child Class (inherits Parent)**  
+   - `__init__(name, age)` initializes `name` using `super()` and adds `age`.  
+   - `getAge()` returns the `age`.
+
+3. **Grandchild Class (inherits Child)**  
+   - `__init__(name, age, location)` initializes `name` and `age` using `super()` and adds `location`.  
+   - `getLocation()` returns the `location`.
+
+4. **Input & Output**  
+   - Take user input for name, age, and location.  
+   - Create an instance of `Grandchild`.  
+   - Print all details using class methods.
+
+## Program
 
 ```python
 class Parent:
-    def __init__(self, name):
-        self.name = name
-
-    def getName(self):
-        return self.name
-
+   def __init__(self,name):
+     self.name = name
+   def getName(self):
+     return self.name
 
 class Child(Parent):
-    def __init__(self, name, age):
-        super().__init__(name)
-        self.age = age
-
-    def getAge(self):
-        return self.age
-
+   def __init__(self,name,age):
+     Parent.__init__(self,name)
+     self.age = age
+   def getAge(self):
+     return self.age
 
 class Grandchild(Child):
-    def __init__(self, name, age, location):
-        super().__init__(name, age)
-        self.location = location
+   def __init__(self,name,age,location):
+     Child.__init__(self,name,age)
+     self.location=location
+   def getLocation(self):
+     return self.location
 
-    def getLocation(self):
-        return self.location
-
-
-name = input("Enter name: ")
-age = int(input("Enter age: "))
-location = input("Enter location: ")
-
-obj = Grandchild(name, age, location)
-
-print("Name:", obj.getName())
-print("Age:", obj.getAge())
-print("Location:", obj.getLocation())
+name=input()
+age=int(input())
+loc=input()
+gc = Grandchild(name,age,loc)
+print(gc.getName(), gc.getAge(), gc.getLocation())
 ```
 
-## 📤 Sample Output
 
-```text
-Enter name: Arun
-Enter age: 21
-Enter location: Chennai
-Name: Arun
-Age: 21
-Location: Chennai
-```
+## Sample Output
 
-## ✅ Result
+![image](https://github.com/user-attachments/assets/75d3d7dc-88df-4dca-92c3-6092d3fb72ed)
 
-Thus, the Python program successfully demonstrates **Multilevel Inheritance** using three levels of classes: `Parent`, `Child`, and `Grandchild`. The `super()` function is used to initialize attributes from the parent classes.
+## Result
+
+Thus the program that uses multilevel inheritance to get and display a person’s name, age, and location executed successfully.
+
