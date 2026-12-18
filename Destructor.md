@@ -16,33 +16,30 @@ The program defines a class `Demo` with:
    - Initialize an instance variable `status` with the value `"Alive"`.
    - Print the value of `status`.
 3. Define the `__del__` method:
-   - Print a message indicating that the object is being destroyed.
-4. Create an instance of the `Demo` class.
-5. Delete the object using the `del` keyword.
-6. End the program.
+   - Print a message indicating the object is being destroyed.
+4. Outside the class:
+   - Create an instance of the `Demo` class.
+   - Delete the object using the `del` keyword.
+## Program
+```
 
-## 💻 Program
-
-```python
 class Demo:
+   
     def __init__(self):
         self.status = "Alive"
         print(self.status)
 
-    def __del__(self):
-        print("Object is being destroyed")
 
-obj = Demo()
+    def __del__(self):
+        print("The object no longer exists")
+
+
+obj = Demo()  
 del obj
 ```
 
 ## 🧪 Output
+<img width="717" height="147" alt="image" src="https://github.com/user-attachments/assets/af6797a5-f2bc-496f-9465-5f7513f73678" />
 
-```text
-Alive
-Object is being destroyed
-```
-
-## ✅ Result
-
-Thus, the Python program to demonstrate the use of a destructor using the `__del__()` method was successfully executed.
+## Result
+Thus , the program has been executed successfully.
